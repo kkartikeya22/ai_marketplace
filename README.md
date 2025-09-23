@@ -12,6 +12,9 @@
   Your browser does not support the video tag.
 </video>
 
+**📂 Watch via Google Drive:**
+<a href="https://drive.google.com/file/d/1lfP0lX82eAw3E3exjExvoKRrTAgyyDwf/view?usp=drive_link" target="_blank">Click Here</a>
+
 ---
 
 ## 🖼️ Visuals
