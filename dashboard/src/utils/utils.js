@@ -15,7 +15,7 @@ let app_url, api_url, socket;
 
 if (mode === 'production') {
     app_url = 'https://dashboard-ecommerce-two.vercel.app';
-    api_url = 'https://api-ecommerce-fos4.onrender.com';
+    api_url = 'https://ai-marketplace-backend-e3en.onrender.com';
     socket = io(api_url, {
         cors: {
             origin: app_url,
@@ -25,7 +25,7 @@ if (mode === 'production') {
 } else {
     // Development: localhost
     app_url = 'http://localhost:3001';
-    api_url = 'http://localhost:5000';
+    api_url = 'https://ai-marketplace-backend-e3en.onrender.com';
     socket = io(api_url, {
         cors: {
             origin: '*',  // allow all origins locally
