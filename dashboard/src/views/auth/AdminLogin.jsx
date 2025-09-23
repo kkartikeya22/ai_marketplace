@@ -41,32 +41,60 @@ const AdminLogin = () => {
         }
     }, [errorMessage, successMessage])
     return (
-        <div className='min-w-screen min-h-screen bg-[#161d31] flex justify-center items-center'>
-            <div className='w-[350px] text-[#d0d2d6] p-2'>
-                <div className='bg-[#283046] p-4 rounded-md'>
-                    <div className='h-[70px] flex justify-center items-center'>
-                        <div className='w-[180px] h-[50px]'>
-                            <img className='w-full h-full' src="/images/logo.png" alt="image" />
+        <div className="min-w-screen min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-100 flex justify-center items-center">
+            <div className="w-[350px] text-gray-700 p-4">
+                <div className="bg-white shadow-lg rounded-2xl p-6 border border-purple-100">
+                    {/* Logo */}
+                    <div className="h-[70px] flex justify-center items-center">
+                        <div className="w-[180px] h-[50px]">
+                            <img className="w-full h-full object-contain" src="/images/logo.png" alt="image" />
                         </div>
                     </div>
-                    <form onSubmit={submit}>
-                        <div className='flex flex-col w-full gap-1 mb-3'>
-                            <label htmlFor="email">Email</label>
-                            <input onChange={inputHandle} value={state.email} className='px-3 py-2 outline-none border border-slate-700 bg-transparent rounded-md text-[#d0d2d6] focus:border-indigo-500 overflow-hidden' type="text" name='email' placeholder='email' id='email' required />
+
+                    {/* Form */}
+                    <form onSubmit={submit} className="mt-4">
+                        {/* Email */}
+                        <div className="flex flex-col w-full gap-1 mb-3">
+                            <label htmlFor="email" className="text-sm font-medium text-gray-600">Email</label>
+                            <input
+                                onChange={inputHandle}
+                                value={state.email}
+                                type="text"
+                                name="email"
+                                id="email"
+                                placeholder="you@example.com"
+                                required
+                                className="px-3 py-2 rounded-xl border border-purple-200 bg-gradient-to-r from-pink-50 to-purple-100 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
+                            />
                         </div>
-                        <div className='flex flex-col w-full gap-1 mb-5'>
-                            <label htmlFor="password">Password</label>
-                            <input onChange={inputHandle} value={state.password} className='px-3 py-2 outline-none border border-slate-700 bg-transparent rounded-md text-[#d0d2d6] focus:border-indigo-500 overflow-hidden' type="password" name='password' placeholder='password' id='password' required />
+
+                        {/* Password */}
+                        <div className="flex flex-col w-full gap-1 mb-5">
+                            <label htmlFor="password" className="text-sm font-medium text-gray-600">Password</label>
+                            <input
+                                onChange={inputHandle}
+                                value={state.password}
+                                type="password"
+                                name="password"
+                                id="password"
+                                placeholder="••••••••"
+                                required
+                                className="px-3 py-2 rounded-xl border border-cyan-200 bg-gradient-to-r from-blue-50 to-cyan-100 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
+                            />
                         </div>
-                        <button disabled={loader ? true : false} className='bg-blue-500 w-full hover:shadow-blue-500/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3'>
-                            {
-                                loader ? <PropagateLoader color='#fff' cssOverride={overrideStyle} /> : 'Login'
-                            }
+
+                        {/* Button */}
+                        <button
+                            disabled={loader ? true : false}
+                            className="w-full bg-gradient-to-r from-purple-400 to-blue-400 hover:shadow-lg hover:shadow-blue-200 text-white font-semibold rounded-xl px-7 py-2 mb-3 transition"
+                        >
+                            {loader ? <PropagateLoader color="#fff" cssOverride={overrideStyle} /> : 'Login'}
                         </button>
                     </form>
                 </div>
             </div>
         </div>
+
     )
 }
 

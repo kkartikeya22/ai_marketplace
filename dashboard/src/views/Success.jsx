@@ -22,17 +22,42 @@ const Success = () => {
         navigate('/')
     }
     return (
-        <div className='w-screen h-screen flex justify-center items-center flex-col gap-4'>
-            {
-                loader ? <FadeLoader /> : errorMessage ? <>
-                    <img src={error} alt="" />
-                    <button onClick={redirect} className='px-5 py-2 bg-green-500 rounded-sm text-white'>Back to Dashboard</button>
-                </> : successMessage && <>
-                    <img src={success} alt="" />
-                    <button onClick={redirect} className='px-5 py-2 bg-green-500 rounded-sm text-white'>Back to Dashboard</button>
+        <div className="w-screen h-screen flex justify-center items-center flex-col gap-6 bg-gradient-to-br from-blue-50 to-pink-50">
+            {loader ? (
+                <FadeLoader color="#60a5fa" />
+            ) : errorMessage ? (
+                <>
+                    <img src={error} alt="Error" className="w-28 h-28" />
+                    <button
+                        onClick={redirect}
+                        className="px-6 py-2 rounded-full 
+                   bg-gradient-to-r from-red-200 to-red-400 
+                   text-red-900 font-medium 
+                   shadow-md hover:shadow-lg hover:scale-105 
+                   transition-all duration-300"
+                    >
+                        Back to Dashboard
+                    </button>
                 </>
-            }
+            ) : (
+                successMessage && (
+                    <>
+                        <img src={success} alt="Success" className="w-28 h-28" />
+                        <button
+                            onClick={redirect}
+                            className="px-6 py-2 rounded-full 
+                     bg-gradient-to-r from-green-200 to-green-400 
+                     text-green-900 font-medium 
+                     shadow-md hover:shadow-lg hover:scale-105 
+                     transition-all duration-300"
+                        >
+                            Back to Dashboard
+                        </button>
+                    </>
+                )
+            )}
         </div>
+
     )
 }
 

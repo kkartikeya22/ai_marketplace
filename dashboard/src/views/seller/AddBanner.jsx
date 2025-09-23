@@ -39,7 +39,7 @@ const AddBanner = () => {
         e.preventDefault()
         const formData = new FormData()
         formData.append('image', image)
-        dispatch(update_banner({info : formData, bannerId : banner._id }))
+        dispatch(update_banner({ info: formData, bannerId: banner._id }))
     }
 
     useEffect(() => {
@@ -62,65 +62,116 @@ const AddBanner = () => {
     }, [productId])
 
     return (
-        <div className='px-2 lg:px-7 pt-5 '>
-            <div className='w-full p-4  bg-[#283046] rounded-md'>
-                <div className='flex justify-between items-center pb-4'>
-                    <h1 className='text-[#d0d2d6] text-xl font-semibold'>Add banner</h1>
-                    <Link className='bg-blue-500 hover:shadow-blue-500/50 hover:shadow-lg text-white rounded-sm px-7 py-2 my-2 ' to='/seller/dashboard/banners'>Banners</Link>
-                </div>
-                {
-                    !banner && <div>
-                        <form onSubmit={add}>
-                            <div className='mb-6'>
-                                <label className='flex justify-center items-center flex-col h-[180px] cursor-pointer border border-dashed hover:border-indigo-500 w-full text-[#d0d2d6]' htmlFor="image">
-                                    <span className='text-4xl'><FaCloudUploadAlt /></span>
-                                    <span>select banner image</span>
-                                </label>
-                                <input required onChange={imageHandle} className='hidden' type="file" id='image' />
-                            </div>
-                            {
-                                imageShow && <div className='mb-4'>
-                                    <img className='w-full h-auto' src={imageShow} alt="image" />
-                                </div>
-                            }
-                            <button disabled={loader ? true : false} className='bg-blue-500 w-[190px] hover:shadow-blue-500/20 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3'>
-                                {
-                                    loader ? <PropagateLoader color='#fff' cssOverride={overrideStyle} /> : 'Add banner'
-                                }
-                            </button>
-                        </form>
-                    </div>
-                }
-                {
-                    banner && <div>
-                        {
-                            <div className='mb-4'>
-                                <img className='w-full h-auto' src={banner.banner} alt="image" />
-                            </div>
-                        }
-                        <form onSubmit={update}>
-                            <div className='mb-6'>
-                                <label className='flex justify-center items-center flex-col h-[180px] cursor-pointer border border-dashed hover:border-indigo-500 w-full text-[#d0d2d6]' htmlFor="image">
-                                    <span className='text-4xl'><FaCloudUploadAlt /></span>
-                                    <span>select banner image</span>
-                                </label>
-                                <input required onChange={imageHandle} className='hidden' type="file" id='image' />
-                            </div>
-                            {
-                                imageShow && <div className='mb-4'>
-                                    <img className='w-full h-auto' src={imageShow} alt="image" />
-                                </div>
-                            }
-                            <button disabled={loader ? true : false} className='bg-blue-500 w-[190px] hover:shadow-blue-500/20 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3'>
-                                {
-                                    loader ? <PropagateLoader color='#fff' cssOverride={overrideStyle} /> : 'update banner'
-                                }
-                            </button>
-                        </form>
-                    </div>
-                }
+        <div className='px-2 lg:px-7 pt-5'>
+  <div className='w-full p-6 bg-gradient-to-br from-pink-50 via-purple-50 to-cyan-50 rounded-2xl shadow-lg'>
+    <div className='flex justify-between items-center pb-4 border-b border-purple-200'>
+      <h1 className='text-gray-800 text-2xl font-semibold'>🌟 Add Banner</h1>
+      <Link
+        className='bg-gradient-to-r from-indigo-500 to-blue-500 hover:shadow-indigo-500/40 hover:shadow-lg text-white rounded-lg px-6 py-2 transition-all duration-300'
+        to='/seller/dashboard/banners'
+      >
+        View Banners
+      </Link>
+    </div>
+
+    {!banner && (
+      <div>
+        <form onSubmit={add} className="mt-6 space-y-6">
+          {/* Upload */}
+          <div>
+            <label
+              className='flex justify-center items-center flex-col h-[200px] cursor-pointer border-2 border-dashed border-purple-300 hover:border-pink-400 w-full text-gray-700 bg-pink-50/50 backdrop-blur rounded-xl transition-all duration-300'
+              htmlFor='image'
+            >
+              <span className='text-5xl text-indigo-500'><FaCloudUploadAlt /></span>
+              <span className='mt-2 text-gray-600 font-medium'>Select banner image</span>
+            </label>
+            <input
+              required
+              onChange={imageHandle}
+              className='hidden'
+              type='file'
+              id='image'
+            />
+          </div>
+
+          {/* Preview */}
+          {imageShow && (
+            <div className='mb-4'>
+              <img
+                className='w-full h-auto rounded-lg shadow-md'
+                src={imageShow}
+                alt='preview'
+              />
             </div>
+          )}
+
+          {/* Submit */}
+          <button
+            disabled={loader}
+            className='bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-500 w-[200px] hover:shadow-pink-500/30 hover:shadow-lg text-white rounded-xl px-7 py-2 transition-all duration-300'
+          >
+            {loader ? <PropagateLoader color='#fff' cssOverride={overrideStyle} /> : 'Add Banner'}
+          </button>
+        </form>
+      </div>
+    )}
+
+    {banner && (
+      <div className="mt-6">
+        {/* Existing Banner */}
+        <div className='mb-6'>
+          <img
+            className='w-full h-auto rounded-lg shadow-md'
+            src={banner.banner}
+            alt='current banner'
+          />
         </div>
+
+        {/* Update Form */}
+        <form onSubmit={update} className="space-y-6">
+          <div>
+            <label
+              className='flex justify-center items-center flex-col h-[200px] cursor-pointer border-2 border-dashed border-purple-300 hover:border-pink-400 w-full text-gray-700 bg-purple-50/50 backdrop-blur rounded-xl transition-all duration-300'
+              htmlFor='image'
+            >
+              <span className='text-5xl text-indigo-500'><FaCloudUploadAlt /></span>
+              <span className='mt-2 text-gray-600 font-medium'>Select new banner image</span>
+            </label>
+            <input
+              required
+              onChange={imageHandle}
+              className='hidden'
+              type='file'
+              id='image'
+            />
+          </div>
+
+          {/* Preview */}
+          {imageShow && (
+            <div className='mb-4'>
+              <img
+                className='w-full h-auto rounded-lg shadow-md'
+                src={imageShow}
+                alt='preview'
+              />
+            </div>
+          )}
+
+          {/* Update Button */}
+          <button
+            disabled={loader}
+            className='bg-gradient-to-r from-green-300 via-teal-300 to-cyan-300 w-[200px] hover:shadow-green-400/30 hover:shadow-lg text-white rounded-xl px-7 py-2 transition-all duration-300'
+          >
+            {loader ? <PropagateLoader color='#fff' cssOverride={overrideStyle} /> : 'Update Banner'}
+          </button>
+        </form>
+      </div>
+    )}
+  </div>
+</div>
+
+
     )
 }
 

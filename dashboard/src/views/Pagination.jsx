@@ -32,21 +32,34 @@ const Pagination = ({ pageNumber, setPageNumber, totalItem, parPage, showItem })
     }
 
     return (
-        <ul className='flex gap-3'>
-            {
-                pageNumber > 1 && <li onClick={() => setPageNumber(pageNumber - 1)} className='w-[33px] h-[33px] rounded-full flex justify-center items-center bg-slate-700 text-[#d0d2d6] cursor-pointer'>
+        <ul className="flex gap-3 justify-center items-center mt-6">
+            {pageNumber > 1 && (
+                <li
+                    onClick={() => setPageNumber(pageNumber - 1)}
+                    className="w-9 h-9 rounded-full flex justify-center items-center 
+                 bg-gradient-to-r from-pink-100 to-pink-200 
+                 text-pink-700 cursor-pointer shadow-md 
+                 hover:scale-110 hover:shadow-lg transition-all duration-300"
+                >
                     <BsChevronDoubleLeft />
                 </li>
-            }
-            {
-                createBtn()
-            }
-            {
-                pageNumber < totalPage && <li onClick={() => setPageNumber(pageNumber + 1)} className='w-[33px] h-[33px] rounded-full flex justify-center items-center bg-slate-700 text-[#d0d2d6] cursor-pointer'>
+            )}
+
+            {createBtn()}
+
+            {pageNumber < totalPage && (
+                <li
+                    onClick={() => setPageNumber(pageNumber + 1)}
+                    className="w-9 h-9 rounded-full flex justify-center items-center 
+                 bg-gradient-to-r from-blue-100 to-blue-200 
+                 text-blue-700 cursor-pointer shadow-md 
+                 hover:scale-110 hover:shadow-lg transition-all duration-300"
+                >
                     <BsChevronDoubleRight />
                 </li>
-            }
+            )}
         </ul>
+
     )
 }
 

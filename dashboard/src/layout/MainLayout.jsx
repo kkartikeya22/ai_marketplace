@@ -34,10 +34,15 @@ const MainLayout = () => {
   return (
     <div className='bg-[#161d31] w-full min-h-screen'>
       <Header showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
-      <Sidebar showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
-      <div className='ml-0 lg:ml-[260px] pt-[95px] transition-all'>
-        <Outlet />
-      </div>
+
+  {/* Sidebar */}
+  <Sidebar showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
+
+  {/* Main Content */}
+<div className='ml-0 lg:ml-[260px] pt-[95px] transition-all bg-gradient-to-b from-[#f0f4f8] to-[#d9e2ec] min-h-screen p-4'>
+    <Outlet />
+</div>
+
     </div>
   )
 }
