@@ -5,6 +5,10 @@
 
 ---
 
+## Visuals
+AI Chatbot + Analytics
+<img src="./visuals/Screenshot 2025-09-24 025713.png" alt="Dashboard Home" width="600"/>
+
 ## 📖 Description
 The **AI-Powered Seller Dashboard** is a **modern, responsive web application** designed for e-commerce sellers to efficiently manage products, orders, and analytics. It integrates **AI-powered insights** to help sellers optimize inventory, track trends, and make data-driven decisions.
 
